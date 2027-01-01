@@ -44,6 +44,22 @@ Format:
 python3 yamldifftool.py <base_values.yaml>  <customized_values.yaml> --output <output_filename>
 ```
 
+### Configuration file
+
+You can supply default values for CLI options in `~/.config/yamldiff/config.yaml` (or pass `--config <path>`):
+
+```yaml
+default_values: path/to/default_values.yaml
+output: output.yaml
+strict: false
+```
+
+Explicit CLI flags override config-file values (including `--no-strict` to override `strict: true`). When `default_values` is set in the config file, you only need to pass the customized file:
+
+```
+python3 yamldifftool.py customized.yaml
+```
+
 ### Examples
 ```
 python3 yamldifftool.py test/default_values.yaml test/large_copied_values.yaml --output test/output.yaml
